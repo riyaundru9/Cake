@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Saketh 🎂❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  min-height:100vh;
+  padding:20px 14px;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#fff0f7,#ffd7e7,#fff8fb);
+  color:#63263f;
+  overflow-x:hidden;
+}
+
+.page{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  padding:10px 0 30px;
+}
+
+.card{
+  position:relative;
+  width:100%;
+  padding:28px 18px 30px;
+  border-radius:28px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 15px 50px rgba(100,38,63,.18);
+  text-align:center;
+  overflow:visible;
+  animation:enter 1s ease;
+}
+
+.glow{
+  position:absolute;
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  background:#ffd0e0;
+  filter:blur(45px);
+  top:-80px;
+  right:-70px;
+  opacity:.65;
+  pointer-events:none;
+}
+
+h1{
+  position:relative;
+  margin:0;
+  font-size:25px;
+  line-height:1.25;
+}
+
+.subtitle{
+  position:relative;
+  margin-top:9px;
+  font-size:14px;
+  line-height:1.5;
+  opacity:.7;
+}
+
+.cakeArea{
+  position:relative;
+  width:100%;
+  height:270px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:5px;
+}
+
+.cake{
+  position:relative;
+  width:220px;
+  height:175px;
+  margin-top:35px;
+}
+
+/* CAKE */
+
+.bottomLayer{
+  position:absolute;
+  left:10px;
+  top:85px;
+  width:200px;
+  height:70px;
+  background:#ffabc6;
+  border-radius:8px 8px 25px 25px;
+  box-shadow:0 6px 0 #df7196;
+}
+
+.middleLayer{
+  position:absolute;
+  left:18px;
+  top:48px;
+  width:184px;
+  height:70px;
+  background:#ffb8cf;
+  border-radius:10px 10px 20px 20px;
+  z-index:2;
+}
+
+.icing{
+  position:absolute;
+  left:10px;
+  top:25px;
+  width:200px;
+  height:60px;
+  background:#fff2f7;
+  border-radius:50%;
+  z-index:4;
+  box-shadow:0 4px 0 #ffc4d8;
+}
+
+.dot{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#e95783;
+  z-index:5;
+}
+
+.dot.one{left:48px;top:52px}
+.dot.two{left:103px;top:38px}
+.dot.three{left:154px;top:53px}
+
+/* CANDLES */
+
+.candle{
+  position:absolute;
+  top:-22px;
+  width:15px;
+  height:55px;
+  background:repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 7px,
+    #ff91b4 7px,
+    #ff91b4 13px
+  );
+  border-radius:5px;
+  z-index:10;
+}
+
+.candle.one{left:57px}
+.candle.two{left:103px}
+.candle.three{left:149px}
+
+.flame{
+  position:absolute;
+  left:1px;
+  top:-25px;
+  width:13px;
+  height:21px;
+  background:#ffad00;
+  border-radius:50% 50% 45% 45%;
+  box-shadow:0 0 10px #ffad00,0 0 20px #ffd45c;
+  animation:flicker .35s infinite alternate;
+}
+
+.flame:after{
+  content:"";
+  position:absolute;
+  width:6px;
+  height:10px;
+  left:3.5px;
+  top:7px;
+  background:#fff1a3;
+  border-radius:50%;
+}
+
+.flame.off{
+  display:none;
+}
+
+/* TEXT */
+
+.instruction{
+  position:relative;
+  margin-top:4px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+button{
+  position:relative;
+  border:0;
+  border-radius:30px;
+  padding:14px 24px;
+  margin-top:18px;
+  background:#e95783;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(233,87,131,.3);
+}
+
+button:active{
+  transform:scale(.94);
+}
+
+.result{
+  display:none;
+  position:relative;
+  margin-top:15px;
+  animation:pop .9s ease;
+}
+
+.result.show{
+  display:block;
+}
+
+.hbd{
+  font-size:27px;
+  font-weight:bold;
+  line-height:1.3;
+}
+
+.love{
+  margin-top:14px;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.quote{
+  margin-top:22px;
+  padding:18px;
+  border-radius:21px;
+  background:#fff0f6;
+  font-size:16px;
+  line-height:1.6;
+}
+
+.signature{
+  margin-top:20px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+/* EFFECTS */
+
+.particle,
+.confetti,
+.spark{
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+}
+
+.particle{
+  font-size:24px;
+  animation:rise 3s linear forwards;
+}
+
+.confetti{
+  font-size:22px;
+  animation:fall 3s linear forwards;
+}
+
+.spark{
+  font-size:20px;
+  animation:sparkle 1.8s ease forwards;
+}
+
+@keyframes enter{
+  from{
+    opacity:0;
+    transform:translateY(30px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+@keyframes pop{
+  0%{
+    opacity:0;
+    transform:scale(.7);
+  }
+  70%{
+    transform:scale(1.06);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes flicker{
+  from{
+    transform:scale(.9) rotate(-4deg);
+  }
+  to{
+    transform:scale(1.12) rotate(4deg);
+  }
+}
+
+@keyframes rise{
+  from{
+    opacity:1;
+    transform:translateY(0) scale(.7);
+  }
+  to{
+    opacity:0;
+    transform:translateY(-330px) scale(1.4) rotate(25deg);
+  }
+}
+
+@keyframes fall{
+  from{
+    opacity:1;
+    transform:translateY(-30px) rotate(0);
+  }
+  to{
+    opacity:0;
+    transform:translateY(700px) rotate(360deg);
+  }
+}
+
+@keyframes sparkle{
+  from{
+    opacity:1;
+    transform:scale(.4);
+  }
+  to{
+    opacity:0;
+    transform:scale(1.8) translateY(-80px);
+  }
+}
+
+/* SMALL PHONES */
+
+@media(max-width:360px){
+
+  body{
+    padding:12px 10px;
+  }
+
+  .card{
+    padding:23px 14px 27px;
+  }
+
+  h1{
+    font-size:22px;
+  }
+
+  .cakeArea{
+    height:245px;
+  }
+
+  .cake{
+    transform:scale(.88);
+  }
+
+  .hbd{
+    font-size:24px;
+  }
+
+  .love{
+    font-size:21
